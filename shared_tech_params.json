@@ -1,0 +1,12 @@
+{
+    "assets": {
+        "AAM": {
+            "name": "pluginIcon",
+            "url": "//meta-q.cdn.bubble.io/f1718583190131x192996194478766140/Brandarrow%20-%20Bubble.io%20Plugin%20-%20BBCode%20to%20Markdown%20-%20Logo.png"
+        }
+    },
+    "dependencies": {
+        "plugin_api_version": 4,
+        "use_jquery": true
+    }
+}

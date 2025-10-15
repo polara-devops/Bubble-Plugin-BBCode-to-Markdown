@@ -1,0 +1,35 @@
+{
+    "add_is_visible": true,
+    "category": "visual elements",
+    "default_dim": {
+        "height": 40,
+        "width": 40
+    },
+    "display": "BBCode > Markdown",
+    "fields": {
+        "AAL": {
+            "caption": "BBCode Text",
+            "doc": "The BBCode text you want to convert to Markdown.",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "bbcode_text",
+            "rank": 0,
+            "value": "text"
+        }
+    },
+    "icon": "ion-social-markdown",
+    "property_applications": {
+        "resizable": true
+    },
+    "states": {
+        "AAH": {
+            "caption": "Markdown",
+            "doc": "The converted BBCode, now in Markdown.",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n  const text = properties.bbcode_text;\n\n  const replacements = [\n    { regex: /\\[b\\](.*?)\\[\\/b\\]/g, replacement: '**$1**' },\n    { regex: /\\[i\\](.*?)\\[\\/i\\]/g, replacement: '*$1*' },\n    { regex: /\\[u\\](.*?)\\[\\/u\\]/g, replacement: '<u>$1</u>' },\n    { regex: /\\[s\\](.*?)\\[\\/s\\]/g, replacement: '~~$1~~' },\n    { regex: /\\[url\\](.*?)\\[\\/url\\]/g, replacement: '[$1]($1)' },\n    { regex: /\\[url=(.*?)\\](.*?)\\[\\/url\\]/g, replacement: '[$2]($1)' },\n    { regex: /\\[img\\](.*?)\\[\\/img\\]/g, replacement: '![]($1)' },\n    { regex: /\\[quote\\](.*?)\\[\\/quote\\]/g, replacement: '> $1' },\n    { regex: /\\[quote=(.*?)\\](.*?)\\[\\/quote\\]/g, replacement: '> **$1**: $2' },\n    { regex: /\\[code\\](.*?)\\[\\/code\\]/g, replacement: '```\\n$1\\n```' },\n    { regex: /\\[color=(.*?)\\](.*?)\\[\\/color\\]/g, replacement: '<span style=\"color:$1\">$2</span>' },\n    { regex: /\\[size=(.*?)\\](.*?)\\[\\/size\\]/g, replacement: '<span style=\"font-size:$1\">$2</span>' },\n    { regex: /\\[list\\](.*?)\\[\\/list\\]/gs, replacement: function(match, p1) {\n      const items = p1.split('[*]').filter(function(item) {\n        return item.trim().length > 0;\n      });\n      return items.map(function(item) {\n        return '- ' + item.trim();\n      }).join('\\n');\n    }},\n    { regex: /\\[list=1\\](.*?)\\[\\/list\\]/gs, replacement: function(match, p1) {\n      const items = p1.split('[*]').filter(function(item) {\n        return item.trim().length > 0;\n      });\n      return items.map(function(item, index) {\n        return (index + 1) + '. ' + item.trim();\n      }).join('\\n');\n    }},\n  ];\n\n  let markdown = text;\n\n  replacements.forEach(function(replacement) {\n    markdown = markdown.replace(replacement.regex, replacement.replacement);\n  });\n\n  return('markdown', markdown);\n}"
+            },
+            "name": "markdown",
+            "value": "text"
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "categories": {
+        "0": "productivity",
+        "1": "technical",
+        "2": "data (things)",
+        "3": "PDF"
+    },
+    "data_tracked": false,
+    "demo_page": "https://brandarrow.bubbleapps.io/version-test/bbcode_to_markdown",
+    "description": "This plugin manipulates the native BBCode text from a Bubble text editor into Markdown and from Markdown to BBCode. Built for use with services such as Airtable, Notion, etc, but open to anything that it might be the key in.\n\n**UPDATED PRO VERSION AVAILABLE**\n- Features server side actions (no element required)\n\n- **BBCode to Markdown**  \n  Effortlessly convert BBCode into clean and structured Markdown.\n\n- **BBCode to HTML**  \n  Transform BBCode into well-formatted HTML for web or app usage.\n\n- **Markdown to BBCode**  \n  Convert Markdown into BBCode for compatibility with Bubble or other systems.\n\n- **Markdown to HTML**  \n  Render Markdown into rich HTML output for web displays.\n\n- **HTML to BBCode**  \n  Parse HTML into BBCode for text editing and formatting in Bubble.\n\n- **HTML to Markdown**  \n  Convert HTML into Markdown for simplified editing and compatibility with Markdown-supported platforms.\n\nPRO Version: https://bubble.io/plugin/bbcodemdhtml-converter-1732481305435x674656421605277700",
+    "image": "//meta-q.cdn.bubble.io/f1718587024849x236641374317516400/Brandarrow%20-%20Bubble.io%20Plugin%20-%20BBCode%20to%20Markdown%20-%20Logo.png",
+    "license": "open_source",
+    "link": "https://brandarrowagency.com",
+    "name": "BBCode to Markdown",
+    "plugin_instructions": "1. Download the plugin\n2. Add the desired conversion's element to your page\n3. Enter the text you want to convert either statically or dynamically\n4. Use the element's converted state as the converted text\n\nEditor: https://bubble.io/page?id=brandarrow&test_plugin=1718580013869x249535161323487230_current&tab=tabs-1&name=bbcode_to_markdown&type=page"
+}

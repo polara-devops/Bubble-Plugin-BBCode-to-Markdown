@@ -1,0 +1,35 @@
+{
+    "add_is_visible": true,
+    "category": "visual elements",
+    "default_dim": {
+        "height": 40,
+        "width": 40
+    },
+    "display": "Markdown > BBCode",
+    "fields": {
+        "AAP": {
+            "caption": "Markdown Text",
+            "doc": "The Markdown text you want to convert to BBCode.",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "markdown_text",
+            "rank": 0,
+            "value": "text"
+        }
+    },
+    "icon": "ion-social-markdown",
+    "property_applications": {
+        "resizable": true
+    },
+    "states": {
+        "AAQ": {
+            "caption": "BBCode",
+            "doc": "The converted Markdown, now in BBCode.",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n  const text = properties.markdown_text;\n\n  const replacements = [\n    { regex: /\\*\\*(.*?)\\*\\*/g, replacement: '[b]$1[/b]' },\n    { regex: /\\*(.*?)\\*/g, replacement: '[i]$1[/i]' },\n    { regex: /<u>(.*?)<\\/u>/g, replacement: '[u]$1[/u]' },\n    { regex: /~~(.*?)~~/g, replacement: '[s]$1[/s]' },\n    { regex: /\\[(.*?)\\]\\((.*?)\\)/g, replacement: '[url=$2]$1[/url]' },\n    { regex: /!\\[\\]\\((.*?)\\)/g, replacement: '[img]$1[/img]' },\n    { regex: /^> (.*?)/gm, replacement: '[quote]$1[/quote]' },\n    { regex: /^> \\*\\*(.*?)\\*\\*: (.*?)/gm, replacement: '[quote=$1]$2[/quote]' },\n    { regex: /```(.*?)```/gs, replacement: '[code]$1[/code]' },\n    { regex: /<span style=\"color:(.*?)\">(.*?)<\\/span>/g, replacement: '[color=$1]$2[/color]' },\n    { regex: /<span style=\"font-size:(.*?)\">(.*?)<\\/span>/g, replacement: '[size=$1]$2[/size]' },\n    { regex: /^- (.*?)/gm, replacement: '[list]\\n[*]$1\\n[/list]' },\n    { regex: /^(\\d+)\\. (.*?)/gm, replacement: '[list=1]\\n[*]$2\\n[/list]' }\n  ];\n\n  let bbcode = text;\n\n  replacements.forEach(function(replacement) {\n    bbcode = bbcode.replace(replacement.regex, replacement.replacement);\n  });\n\n  return('bbcode', bbcode);\n}"
+            },
+            "name": "bbcode",
+            "value": "text"
+        }
+    }
+}
